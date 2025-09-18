@@ -1,0 +1,23 @@
+# Server info
+isql.exe -w 1000 -E -Q "Select @@version"
+isql.exe -w 1000 -E -Q "Select @@servername"
+# SQL Jobs
+isql.exe -w 1000 -E -Q "Select job_id,name,date_created,date_modified From msdb.dbo.sysjobs"
+isql.exe -w 1000 -E -Q "Select schedule_id, job_id, next_run_date, next_run_time from msdb.dbo.sysjobschedules"
+isql.exe -w 1000 -E -Q "Select job_id,step_id,step_name,command,subsystem,last_run_date,last_run_time,last_run_duration FROM msdb.dbo.sysjobsteps"
+isql.exe -w 1000 -E -Q "Select log_id, log, date_created, date_modified, log_size, step_uid FROM msdb.dbo.sysjobstepslogs"
+isql.exe -w 1000 -E -Q "Select job_id, server_id, last_run_outcome, last_outcome_message, last_run_date, last_run_time, last_run_duration FROM msdb.dbo.sysjobservers"
+isql.exe -w 1000 -E -Q "Select session_id, job_id, run_requested_date, run_requested_source, start_execution_date, last_executed_step_id, last_executed_step_date, stop_execution_date, job_history_id, next_scheduled_run_date FROM dbo.sysjobactivity"
+isql.exe -w 1000 -E -Q "Select instance_id, job_id, step_id, step_name, sql_severity, run_status, run_date, run_time, run_duration, retries_attempted FROM msdb.dbo.sysjobhistory"
+# Triggers defined
+isql.exe -w 1000 -E -Q "Select * FROM sysobjects WHERE type = 'TR';"
+# All assemblies
+isql.exe -w 1000 -E -Q "Select * FROM sysobjects WHERE type = 'TA';"
+# The malicious assembly/procedure added - Only application to 2005 >
+isql.exe -w 1000 -E -Q "Select * from sysobjects where id = object_id(N'ExecCommand')"
+# Procedures running on startup
+isql.exe -w 1000 -E -Q "Select name FROM sysobjects WHERE type = 'P' AND OBJECTPROPERTY(id, 'ExecIsStartUp') = 1;"
+# System assemblies
+isql.exe -w 1000 -E -Q "Select * from sys.assembly_modules"
+# User added assemblies
+isql.exe -w 1000 -E -Q "Select * from sys.assembly_types"
